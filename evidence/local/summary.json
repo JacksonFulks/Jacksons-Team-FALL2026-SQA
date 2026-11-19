@@ -1,0 +1,110 @@
+{
+  "schema_version": 1,
+  "run_id": "be62792741c54b3d960ac095ae0f3240",
+  "timestamp_utc": "2026-11-18T23:32:25.741500+00:00",
+  "environment": "local execution",
+  "github_run_url": null,
+  "python": "3.11.5",
+  "platform": "Windows",
+  "seed": 5710,
+  "iterations_per_target": 100,
+  "passed": true,
+  "checks": [
+    {
+      "name": "upstream-tests",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "TEST_PARSING",
+        "-v"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "sqa-tests",
+      "command": [
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "fuzz-baseline",
+      "command": [
+        "python",
+        "fuzz.py",
+        "--baseline",
+        "--seed",
+        "5710",
+        "--iterations",
+        "100",
+        "--output",
+        "<evidence>\\fuzz-baseline.json"
+      ],
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "passed": true
+    },
+    {
+      "name": "fuzz-fixed",
+      "command": [
+        "python",
+        "fuzz.py",
+        "--seed",
+        "5710",
+        "--iterations",
+        "100",
+        "--output",
+        "<evidence>\\fuzz-fixed.json"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    },
+    {
+      "name": "forensics-demo",
+      "command": [
+        "python",
+        "scripts/demo_forensics.py"
+      ],
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "passed": true
+    }
+  ],
+  "validation_issues": [],
+  "forensic_event_count": 2188,
+  "forensic_event_types": {
+    "start": 1094,
+    "return": 1093,
+    "error": 1
+  },
+  "forensic_targets": [
+    "checkIfValidHelm",
+    "checkIfWeirdYAML",
+    "count_initial_comment_line",
+    "find_json_path_keys",
+    "getKeyRecursively",
+    "getSingleDict4MultiDocs",
+    "getValsFromKey",
+    "getValuesRecursively",
+    "keyMiner",
+    "update_json_paths"
+  ],
+  "sha256": {
+    "parser.py": "4e45e0974dbcee8d7bb5a06fb77d50100b7078e1091e15db764dd68b1da59f0f",
+    "forensics.py": "cd2a96c2620e911fe4f7b6f20db27de17c1782a4c07a606d083ff260293bfda7",
+    "fuzz.py": "afc6d003ccea041d2947f593e5b34e8405a550210d594e2f2da8d7b5e8b4322b",
+    "baseline/parser.py": "ab7506387f35ed97cb5c06bf1bfd9a54e2ede93a3b6236f0f4bb8856cac451b8"
+  }
+}
