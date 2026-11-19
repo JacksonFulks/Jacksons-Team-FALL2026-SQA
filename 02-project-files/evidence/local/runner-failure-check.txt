@@ -1,0 +1,3 @@
+PASS: stale baseline JSON cannot hide a process crash.
+A seeded stale report was removed, the simulated crashing baseline wrote no report,
+and the runner rejected the campaign while the other real checks passed.
