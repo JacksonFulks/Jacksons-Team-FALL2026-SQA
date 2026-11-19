@@ -1,0 +1,39 @@
+name: SQA checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  parser-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-sqa.txt
+      - name: Install parser QA dependencies
+        run: python -m pip install -r requirements-sqa.txt
+      - name: Test, fuzz ten methods, and validate forensic evidence
+        run: python scripts/run_checks.py --output evidence/ci --iterations 100
+      - name: Publish job summary
+        if: always()
+        run: |
+          if [ -f evidence/ci/summary.md ]; then
+            cat evidence/ci/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Preserve execution evidence
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: sqa-evidence-${{ github.run_id }}-${{ github.run_attempt }}
+          path: evidence/ci/
+          if-no-files-found: error
+          retention-days: 30
