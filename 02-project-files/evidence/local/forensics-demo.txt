@@ -1,2 +1,0 @@
-Expected FileNotFoundError recorded without leaking the path.
-Completed all 10 forensic targets and one controlled error.

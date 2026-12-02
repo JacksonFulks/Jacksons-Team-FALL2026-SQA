@@ -1,2 +1,0 @@
-# Reproduce the assigned parser's YAML environment without unrelated legacy tools.
-ruamel.yaml==0.17.21
