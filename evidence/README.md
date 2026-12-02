@@ -24,7 +24,9 @@ Screenshots are snapshots of the captured run. After regenerating results, refre
 | `screenshots/local-checks.png` | Screenshot of the rendered local evidence report |
 | `screenshots/local-forensics.png` | Screenshot of actual local forensic event examples |
 | `source-provenance.json` | Hash of the supplied archive and hashes of its original files |
+| [Hosted run 44456696381](https://github.com/JacksonFulks/Jacksons-Team-FALL2026-SQA/actions/runs/44456696381) | Successful GitHub Actions execution, including tests, fuzzing, forensic validation, and artifact upload |
+| `sqa-evidence-44456696381-1` (download from the hosted run) | Evidence artifact produced by the hosted checks; available until December 19, 2026 |
 
-The screenshots display actual local results; they are **not GitHub Actions screenshots**. Hosted CI evidence is pending publication. The workflow will write its own evidence to `evidence/ci/` and retain a downloadable artifact even when checks fail.
+The existing screenshots display actual local results; they are **not GitHub Actions screenshots**. Capture the successful hosted run and save its screenshot as `screenshots/github-actions.png` for the final submission. Hosted CI execution is verified independently through the successful [run and job-step results](https://github.com/JacksonFulks/Jacksons-Team-FALL2026-SQA/actions/runs/44456696381) at commit [`97de3393c05808e38870c71d8cc18f230515c4c5`](https://github.com/JacksonFulks/Jacksons-Team-FALL2026-SQA/commit/97de3393c05808e38870c71d8cc18f230515c4c5). The workflow writes its own evidence to `evidence/ci/` on the runner and uploads it as a downloadable artifact, including when checks fail. The successful run's artifact is **`sqa-evidence-44456696381-1`** and expires **December 19, 2026**.
 
 The baseline and fixed JSON files directly under `evidence/`, if regenerated using `fuzz.py` defaults, are standalone campaigns. Use `local/` for the coordinated run that matches the report. Fuzzing uses synthetic inputs; forensic logs omit raw application values and paths.

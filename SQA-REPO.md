@@ -3,7 +3,7 @@
 **Team:** Jackson's team  
 **Member:** Jackson Fulks — jlf0095@auburn.edu (sole member)  
 **Course:** COMP 5710/6710, Fall 2026  
-**Status as of November 18, 2026:** Implementation and validation completed locally. Public GitHub publication, hosted CI execution, team-sheet registration, and Canvas submission remain pending.
+**Status as of December 1, 2026:** Implementation and local validation are complete. The [public repository](https://github.com/JacksonFulks/Jacksons-Team-FALL2026-SQA) is published, and [hosted CI passed](https://github.com/JacksonFulks/Jacksons-Team-FALL2026-SQA/actions/runs/44456696381). Team registration in the class spreadsheet was completed on December 1. The submission checklist tracks the remaining screenshot and Canvas steps.
 
 ## 1. Objective and source
 
@@ -65,7 +65,7 @@ These records are diagnostic execution evidence. They are not signed or tamper-p
 
 ## 4. Continuous integration
 
-The prepared workflow is [`.github/workflows/python.build.yml`](.github/workflows/python.build.yml), named **SQA checks**. It triggers on pushes, pull requests, and manual dispatch, runs on an Ubuntu hosted runner with Python 3.11, uses read-only repository contents permission, and has a ten-minute job timeout.
+The workflow is [`.github/workflows/python.build.yml`](.github/workflows/python.build.yml), named **SQA checks**. It triggers on pushes, pull requests, and manual dispatch, runs on an Ubuntu hosted runner with Python 3.11, uses read-only repository contents permission, and has a ten-minute job timeout.
 
 It installs `requirements-sqa.txt`, then invokes `scripts/run_checks.py`. That command:
 
@@ -78,7 +78,7 @@ It installs `requirements-sqa.txt`, then invokes `scripts/run_checks.py`. That c
 
 The workflow publishes the summary and uploads the evidence artifact even if checks fail. Artifacts are retained for 30 days. Any unexpected check failure causes the job to fail. Dependencies are deliberately restricted to the parser QA scope: `ruamel.yaml==0.17.21` matches the supplied environment, while the original full dependency list remains available for future application work.
 
-**Hosted execution is not yet verified.** The same runner passed locally on Windows with Python 3.11.5. No public repository or GitHub Actions run URL exists yet because the project is being kept local at the user's request. Local execution screenshots do not prove hosted CI execution. After publication, record the actual Actions run URL, commit, and screenshot here.
+**Hosted execution is verified.** [SQA checks run 44456696381](https://github.com/JacksonFulks/Jacksons-Team-FALL2026-SQA/actions/runs/44456696381) completed successfully at commit [`97de3393c05808e38870c71d8cc18f230515c4c5`](https://github.com/JacksonFulks/Jacksons-Team-FALL2026-SQA/commit/97de3393c05808e38870c71d8cc18f230515c4c5). GitHub's job-step results confirm success for the tests, fuzzing, forensic validation, and evidence upload. The run provides artifact **`sqa-evidence-44456696381-1`**, available until **December 19, 2026**. The same runner also passed locally on Windows with Python 3.11.5. The existing local screenshots establish local execution. For the CI screenshot, capture the linked hosted run with its successful status and save it as `evidence/screenshots/github-actions.png`.
 
 ## 5. Validation and evidence
 
@@ -90,7 +90,7 @@ The workflow publishes the summary and uploads the evidence artifact even if che
 | Original-parser fuzz campaign | 740 pass, 292 fail, seven defect groups; expected exit 1 |
 | Repaired-parser fuzz campaign | 1,032 pass, zero fail; exit 0 |
 | Forensic evidence validation | Ten methods, complete call pairs, controlled error observed |
-| Hosted GitHub Actions | Pending publication; no success claimed |
+| Hosted GitHub Actions | Run 44456696381 passed all steps and uploaded the evidence artifact |
 
 Canonical artifacts are indexed in [evidence/README.md](evidence/README.md). [summary.json](evidence/local/summary.json) records the actual UTC execution time, environment, run ID, exit codes, and source SHA-256 hashes. The baseline and repaired reports retain the exact observed results, and screenshots show the rendered local evidence. Re-run everything from the repository root with:
 
@@ -106,7 +106,7 @@ python scripts/run_checks.py --output evidence/local --iterations 100
 - Recursive state can accidentally leak between siblings or documents. Keeping depth local and resetting document-specific mappings fixed two different forms of state leakage.
 - Execution logging must preserve program behavior. Generators require special treatment because their work occurs during iteration, and an inaccessible log file should not create a parsing failure.
 - CI should retain evidence when a command fails. Otherwise the most useful debugging information may disappear with the runner.
-- A working local check command is a useful foundation for CI, but the hosted workflow must still be observed after publication.
+- Reusing the local check command in CI made results comparable. Observing the successful hosted run confirmed that the checks also execute in the Ubuntu runner environment.
 
 ## 7. Remaining work and limitations
 
@@ -114,4 +114,4 @@ The implementation does not establish exhaustive parser correctness. Generated i
 
 The original scanner, graph, and integration suites contain 152 additional tests outside this verified parser scope. They require extra dependencies and external fixture paths such as `/Users/arahman/...`; they were not executed here. The original application entry point also has unresolved `Path` and `typer` imports. Full end-to-end application validation remains separate work; the original source is retained so those limitations are visible.
 
-The team roster is complete locally, but the class spreadsheet has not been edited. GitHub publication, a real hosted CI run and screenshot, the November 18 email, and Canvas submission remain external steps. The project deadline is **December 1, 2026, 11:59 PM CST**. See [SUBMISSION-CHECKLIST.md](SUBMISSION-CHECKLIST.md) for the exact remaining actions.
+The team roster is recorded in the README, and team registration in the class spreadsheet was completed on December 1. The public repository and successful hosted CI run are linked above. Final submission consists of the repository URL in Canvas under Semester Long Project by **December 1, 2026, 11:59 PM CST**. See [SUBMISSION-CHECKLIST.md](SUBMISSION-CHECKLIST.md) for the screenshot and submission steps.

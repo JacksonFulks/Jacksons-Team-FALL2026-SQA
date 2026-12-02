@@ -6,7 +6,7 @@ Software Quality Assurance (COMP 5710/6710), Auburn University.
 |---|---|
 | Jackson Fulks (sole member) | jlf0095@auburn.edu |
 
-Repository name: **Jacksons-Team-FALL2026-SQA**. The project is currently local; a public GitHub repository has not been created.
+Public repository: [JacksonFulks/Jacksons-Team-FALL2026-SQA](https://github.com/JacksonFulks/Jacksons-Team-FALL2026-SQA).
 
 ## Project and current results
 
@@ -17,7 +17,7 @@ This project extends the assigned `slikube.zip` codebase. The original README is
 - The same campaign reproduces **292 failing cases across seven defect groups** in the original parser.
 - Forensic logging instruments those same **10 methods**, producing correlated JSONL start, return, and error records.
 - **23 original parser tests + 18 new regression/forensics tests pass**.
-- GitHub Actions is configured for pushes, pull requests, and manual dispatch. **Its hosted execution is pending publication**.
+- GitHub Actions runs automatically on pushes and pull requests and supports manual dispatch. The [verified hosted run](https://github.com/JacksonFulks/Jacksons-Team-FALL2026-SQA/actions/runs/44456696381) passed every step, including tests, fuzzing, forensic validation, and evidence upload.
 
 See [SQA-REPO.md](SQA-REPO.md) for the method inventory, bugs, fixes, evidence, lessons, and limitations.
 
@@ -67,7 +67,8 @@ On macOS/Linux, set the environment variables inline, for example `SQA_FORENSICS
 - [Original tests](evidence/local/upstream-tests.txt) and [new tests](evidence/local/sqa-tests.txt)
 - [Screenshots and evidence guide](evidence/README.md)
 - [GitHub Actions workflow](.github/workflows/python.build.yml)
-- [Today’s project-update email draft](PROJECT-UPDATE-2026-11-18.md)
+- [Successful hosted CI run](https://github.com/JacksonFulks/Jacksons-Team-FALL2026-SQA/actions/runs/44456696381)
+- [November 18 project-update email draft](PROJECT-UPDATE-2026-11-18.md) (historical draft; sending is not recorded)
 - [Remaining submission steps](SUBMISSION-CHECKLIST.md)
 
 ## Scope and attribution
